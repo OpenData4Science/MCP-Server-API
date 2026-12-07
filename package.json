@@ -1,38 +1,38 @@
 {
   "name": "mcp-server",
   "version": "1.1.0",
-  "description": "Model Context Provider (MCP) server for data science services",
-  "main": "src/server.ts",
+  "description": "REST prototype serving sample ML service metadata and a bounded Strava integration",
+  "main": "dist/server.js",
   "scripts": {
-    "dev": "ts-node-dev --respawn src/server.ts",
+    "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "npm run build && node dist/server.js",
+    "start": "node dist/server.js",
     "prod": "npm run build && node dist/server.js",
     "prettier:check": "prettier --check .",
-    "prettier:fix": "prettier --write ."
+    "prettier:fix": "prettier --write .",
+    "test": "npm run build && node --test tests/*.cjs"
   },
   "author": {
     "name": "Pierre-Henry Soria",
     "email": "contact@ph7.me",
     "url": "https://x.com/phenrysay"
   },
-  "homepage": "https://github.com/OpenData4Sciece/MCP-Server-API#readme",
+  "homepage": "https://github.com/OpenData4Science/MCP-Server-API#readme",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git@github.com:OpenData4Sciece/MCP-Server-API.git"
+    "url": "git@github.com:OpenData4Science/MCP-Server-API.git"
   },
   "keywords": [
-    "MCP",
     "API",
     "data science",
     "machine learning",
-    "model context",
-    "graph schema"
+    "metadata",
+    "JSON-LD",
+    "Fastify"
   ],
   "dependencies": {
     "@fastify/cors": "^11.1.0",
-    "@fastify/static": "^8.2.0",
     "axios": "^1.11.0",
     "dotenv": "^17.2.1",
     "fastify": "^5.4.0"
@@ -40,7 +40,10 @@
   "devDependencies": {
     "@types/node": "^20.5.1",
     "prettier": "^3.6.2",
-    "ts-node-dev": "^2.0.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.1.6"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
