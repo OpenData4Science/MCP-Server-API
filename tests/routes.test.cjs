@@ -50,8 +50,48 @@ test('documented discovery resolves the same metadata and context', async (t) =>
   assert.equal(discovery.statusCode, 200);
   assert.deepEqual(discovery.json(), metadata.json());
   const context = (await server.inject(metadata.json()['@context'])).json()['@context'];
-  for (const field of ['name', 'description', 'version', 'tags', 'contact', 'content_endpoint'])
+  for (const field of [
+    'name',
+    'description',
+    'version',
+    'tags',
+    'metadata',
+    'contact',
+    'content_endpoint',
+  ])
     assert.ok(context[field], field);
+});
+
+test('CORS is disabled by default and supports an explicit allowlist', async (t) => {
+  const before = process.env.CORS_ORIGIN;
+  t.after(() => {
+    if (before === undefined) delete process.env.CORS_ORIGIN;
+    else process.env.CORS_ORIGIN = before;
+  });
+
+  delete process.env.CORS_ORIGIN;
+  const withoutCors = await app(t);
+  const disabled = await withoutCors.inject({
+    method: 'GET',
+    url: '/v1/discovery',
+    headers: { origin: 'https://client.example' },
+  });
+  assert.equal(disabled.headers['access-control-allow-origin'], undefined);
+
+  process.env.CORS_ORIGIN = 'https://client.example, https://other.example';
+  const withCors = await app(t);
+  const allowed = await withCors.inject({
+    method: 'GET',
+    url: '/v1/discovery',
+    headers: { origin: 'https://client.example' },
+  });
+  assert.equal(allowed.headers['access-control-allow-origin'], 'https://client.example');
+  const denied = await withCors.inject({
+    method: 'GET',
+    url: '/v1/discovery',
+    headers: { origin: 'https://untrusted.example' },
+  });
+  assert.equal(denied.headers['access-control-allow-origin'], undefined);
 });
 
 test('models identify examples and return 404 for unknown IDs', async (t) => {

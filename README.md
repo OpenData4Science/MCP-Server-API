@@ -50,6 +50,7 @@ Copy `.env.dist` before starting. Metadata is read after environment loading, wh
 
 - `APP_PORT`: integer 1–65,535; defaults to 3000.
 - `APP_HOST`: defaults to `127.0.0.1`. Public exposure requires separate deployment controls.
+- `CORS_ORIGIN`: optional comma-separated browser origins; blank disables CORS.
 - `APP_VERSION`: metadata version; defaults to 1.1.0.
 - `MCP_NAME`, `MCP_DESCRIPTION`, `MCP_TAGS`: display metadata; tags are trimmed and deduplicated.
 - `MCP_CONTACT_EMAIL`, `MCP_CONTACT_WEBSITE`: optional public contact values.
@@ -66,7 +67,7 @@ npm audit
 
 Tests use Fastify injection with synthetic data for metadata, discovery, model examples, input validation and outbound-request restrictions. The build checks TypeScript; no AI model, database or external account is required.
 
-This is not a production service: it has no per-user authentication, application-level rate limit, OAuth flow, persistent storage or deployment automation. CORS is permissive for local experimentation. Before public hosting, define the audience, add access and abuse controls, and verify real Strava scopes and quotas. Restricting the upstream URL is not a substitute for those controls.
+This is not a production service: it has no per-user authentication, application-level rate limit, OAuth flow, persistent storage or deployment automation. CORS is disabled unless explicitly configured with trusted origins. Before public hosting, define the audience, add access and abuse controls, and verify real Strava scopes and quotas. Restricting the upstream URL is not a substitute for those controls.
 
 ## Historical material
 

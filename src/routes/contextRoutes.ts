@@ -22,7 +22,11 @@ export async function registerContextRoutes(server: FastifyInstance) {
     version: process.env.APP_VERSION || '1.1.0',
   };
 
-  await server.register(cors, { origin: true });
+  const corsOrigins = (process.env.CORS_ORIGIN || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  await server.register(cors, { origin: corsOrigins.length > 0 ? corsOrigins : false });
 
   /**
    * REST discovery metadata (not a Model Context Protocol transport).
@@ -56,6 +60,7 @@ export async function registerContextRoutes(server: FastifyInstance) {
         version: 'https://schema.org/version',
         content_endpoint: 'https://schema.org/url',
         tags: 'https://schema.org/keywords',
+        metadata: 'https://schema.org/CreativeWork',
         contact: {
           '@id': 'https://schema.org/contactPoint',
           '@context': {
@@ -113,9 +118,7 @@ export async function registerContextRoutes(server: FastifyInstance) {
           type: 'json',
           example: {
             customerId: '123',
-            features: [
-              /* ... */
-            ],
+            features: [/* ... */],
           },
         },
         output: { type: 'json', example: { churnProbability: 0.87 } },

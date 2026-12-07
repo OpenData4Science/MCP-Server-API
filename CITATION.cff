@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: 'If you use this project, please cite it as below.'
-title: 'MCP Server'
+title: 'ML Service Metadata API'
 authors:
   - family-names: Soria
     given-names: Pierre-Henry
