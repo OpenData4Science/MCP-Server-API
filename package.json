@@ -4,7 +4,7 @@
   "description": "REST prototype serving sample ML service metadata and a bounded Strava integration",
   "main": "dist/server.js",
   "scripts": {
-    "dev": "ts-node-dev --respawn src/server.ts",
+    "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
     "prod": "npm run build && node dist/server.js",
@@ -24,12 +24,12 @@
     "url": "git@github.com:OpenData4Science/MCP-Server-API.git"
   },
   "keywords": [
-    "MCP",
     "API",
     "data science",
     "machine learning",
-    "model context",
-    "graph schema"
+    "metadata",
+    "JSON-LD",
+    "Fastify"
   ],
   "dependencies": {
     "@fastify/cors": "^11.1.0",
@@ -40,7 +40,7 @@
   "devDependencies": {
     "@types/node": "^20.5.1",
     "prettier": "^3.6.2",
-    "ts-node-dev": "^2.0.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.1.6"
   },
   "engines": {
