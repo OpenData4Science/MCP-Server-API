@@ -71,13 +71,13 @@ This is not a production service: it has no per-user authentication, application
 
 ## Historical material
 
-[Original walkthrough](https://youtu.be/DEaSz8kVPH8) and [original illustration](assets/images/machine-consumable-protocol-mcp-compliant-api-for-ml-services.png) are preserved as project history. Their protocol/compliance claims are superseded by the implementation description above. `threads.txt` is a historical draft, not evidence of AI-platform indexing, deployment or delivered ML models.
+[Original walkthrough](https://youtu.be/DEaSz8kVPH8) and [original illustration](assets/images/machine-consumable-protocol-mcp-compliant-api-for-ml-services.png 'Original illustration from Pierre-Henry Soria') are preserved as project history. Their protocol/compliance claims are superseded by the implementation description above. `threads.txt` is a historical draft, not evidence of AI-platform indexing, deployment or delivered ML models.
 
 A future real MCP implementation should be a separately specified change using the official protocol and SDK, with lifecycle and client interoperability tests.
 
 ## The Baker
 
-[![Pierre-Henry Soria](https://avatars0.githubusercontent.com/u/1325411?s=200)](https://ph7.me 'Pierre-Henry Soria, Software Developer')
+[![Pierre-Henry Soria, author of the MCP Server project](https://avatars0.githubusercontent.com/u/1325411?s=200)](https://ph7.me 'Pierre-Henry Soria, Software Developer')
 
 Made with ❤️ by **[Pierre-Henry Soria](https://pierrehenry.be)**. A super passionate & enthusiastic Problem-Solver / Senior Software Engineer. Also a true cheese 🧀, ristretto ☕️, and dark chocolate lover! 😋
 
