@@ -77,7 +77,7 @@ A future real MCP implementation should be a separately specified change using t
 
 ## The Baker
 
-[![Pierre-Henry Soria, author of the MCP Server project](https://avatars0.githubusercontent.com/u/1325411?s=200)](https://ph7.me 'Pierre-Henry Soria, Software Developer')
+[![Pierre-Henry Soria, author of the MCP Server project](https://avatars0.githubusercontent.com/u/1325411?s=200)](https://ph7.me 'Pierre-Henry Soria, Software Developer and author of the MCP Server project')
 
 Made with ❤️ by **[Pierre-Henry Soria](https://pierrehenry.be)**. A super passionate & enthusiastic Problem-Solver / Senior Software Engineer. Also a true cheese 🧀, ristretto ☕️, and dark chocolate lover! 😋
 
